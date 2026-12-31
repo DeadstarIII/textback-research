@@ -57,3 +57,4 @@ Research: Ruchi Bhatia (IG [@techbyruchi](https://instagram.com/techbyruchi))
 Project: DeadstarIII
 
 Ideas, fixes and arguments about the maths are all welcome.
+Oh yes it's vibe coded.
