@@ -115,6 +115,32 @@
         width: 100%;
         touch-action: pan-y;
       }
+      .i {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1.5px solid var(--blue);
+        color: var(--blue);
+        font:
+          600 11px/1 Georgia,
+          serif;
+      }
+      dialog {
+        margin: auto;
+        width: min(92vw, 440px);
+        max-height: 80vh;
+        border: 0;
+        border-radius: 24px;
+        padding: 22px;
+        background: var(--card);
+        color: var(--ink);
+        box-shadow: 0 20px 60px #0006;
+      }
+      dialog::backdrop {
+        background: #0006;
+        backdrop-filter: blur(8px);
+      }
       svg text {
         fill: var(--mut);
         font-size: 11px;
@@ -131,7 +157,9 @@
         your own judgement over the maths.
       </p>
       <div class="grid items-start gap-4 lg:grid-cols-[340px_1fr]">
-        <section class="card space-y-4" id="f"></section>
+        <div>
+          <section class="card space-y-4" id="f"></section>
+        </div>
         <div class="space-y-4" aria-live="polite">
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="card">
@@ -173,6 +201,16 @@
         </button>
       </section>
     </main>
+    <dialog id="info" aria-label="Setting guide">
+      <div id="body" class="space-y-4"></div>
+      <form method="dialog">
+        <button
+          class="mt-5 w-full rounded-full py-2 font-medium text-white"
+          style="background: #0071e3">
+          Done
+        </button>
+      </form>
+    </dialog>
     <script>
       const $ = (id) => document.getElementById(id);
       const F = [
@@ -189,7 +227,7 @@
       const step = (x) => (x[3] <= 3 ? 0.05 : 1);
       $("f").innerHTML = F.map(
         (x) =>
-          `<div class="text-sm"><div class="mb-1 flex items-center justify-between gap-2"><label for="${x[0]}n">${x[1]}</label><span class="flex shrink-0 items-center gap-1"><input type="number" id="${x[0]}n" inputmode="decimal" step="any" min="${x[2]}" max="${x[3]}" value="${x[4]}" placeholder="e.g. ${x[4]}" class="w-20 rounded-lg border px-2 py-1 text-right text-base" style="background:var(--bg);border-color:var(--line)"><span class="mut w-7">${x[5]}</span></span></div><input type="range" id="${x[0]}" aria-label="${x[1]} slider" min="${x[2]}" max="${x[3]}" step="${step(x)}" value="${x[4]}"></div>`,
+          `<div class="text-sm"><div class="mb-1 flex items-center justify-between gap-2"><span class="flex items-center gap-1"><label for="${x[0]}n">${x[1]}</label><button type="button" class="i" data-k="${x[0]}" aria-label="About ${x[1]}">i</button></span><span class="flex shrink-0 items-center gap-1"><input type="number" id="${x[0]}n" inputmode="decimal" step="any" min="${x[2]}" max="${x[3]}" value="${x[4]}" placeholder="e.g. ${x[4]}" class="w-20 rounded-lg border px-2 py-1 text-right text-base" style="background:var(--bg);border-color:var(--line)"><span class="mut w-7">${x[5]}</span></span></div><input type="range" id="${x[0]}" aria-label="${x[1]} slider" min="${x[2]}" max="${x[3]}" step="${step(x)}" value="${x[4]}"></div>`,
       ).join("");
       const erfc = (x) => {
         const z = Math.abs(x),
@@ -461,6 +499,59 @@ ${mark != null && mark >= x0 && mark <= x1 ? `<line x1="${px(mark)}" x2="${px(ma
         scrollTo({ top: 0, behavior: "smooth" });
       };
       run();
+      const INFO = {
+        m: [
+          "How long they usually take to reply, in minutes.",
+          "Average their last 10 or so replies, or use the paste box below.",
+        ],
+        t: [
+          "How long the chat stays lively for you. After this long, about 37% of the spark is left.",
+          "Quick banter: 15–30. Normal chat: 60. Slow catch-up: several hours.",
+        ],
+        t2: [
+          "The same thing, from their side. It only changes the pace chart.",
+          "Guess from how they act. Unsure? Match yours.",
+        ],
+        r: [
+          "The extra pressure of them seeing that you’ve read it. Warmth is divided by 1 + this number.",
+          "0 if receipts are off. 0.5 for mild pressure. 1 halves your warmth.",
+        ],
+        s: [
+          "Minutes since your unanswered message.",
+          "Check the time you sent it.",
+        ],
+        w: [
+          "How much longer you’re willing to wait before deciding again.",
+          "30–60 for a lively chat, longer for a slow one.",
+        ],
+        p: [
+          "The chance a second text gets a reply within that wait, from 0 to 1.",
+          "0.2 if they rarely respond to nudges, 0.4 as a neutral guess, 0.7 if they usually do.",
+        ],
+        c: [
+          "How awkward a double text feels, compared with how much you value a reply.",
+          "0 for close friends, 0.1 normally, 0.3 or more if it would really sting.",
+        ],
+        z: [
+          "How erratic their reply times are. It only affects the double-text advice.",
+          "0.5 for very steady, 1.5 as a default, 2.5 for chaotic. Pasting real replies estimates it.",
+        ],
+      };
+      const show = (keys) => {
+        $("body").innerHTML = F.filter((x) => keys.includes(x[0]))
+          .map(
+            (x) =>
+              `<div><h3 class="text-lg font-semibold">${x[1]}</h3><p class="text-sm">${INFO[x[0]][0]}</p><p class="mut mt-1 text-sm">How to set it: ${INFO[x[0]][1]}</p></div>`,
+          )
+          .join("");
+        $("info").showModal();
+        $("info").scrollTop = 0;
+      };
+      $("f").addEventListener("click", (e) => {
+        const k = e.target.dataset.k;
+        if (k) show([k]);
+      });
+      $("guide").onclick = () => show(F.map((x) => x[0]));
     </script>
   </body>
 </html>
