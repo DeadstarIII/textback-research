@@ -2,7 +2,7 @@
 
 You’ve read the message. You’ve typed a reply. Now you’re wondering if sending it right away looks too keen.
 
-I’m DeadstarIII, and I built this to play with that very familiar problem of single kids. It turns the maths from the research paper of Ruchi Bhatia, @techbyruchi, into an interactive website with a python-CLI aswell.
+I’m DeadstarIII, and I built this to play with that very familiar problem of single people. It turns the maths from the research paper of Ruchi Bhatia, @techbyruchi, into an interactive website with a python-CLI aswell.
 
 ## The paper
 
@@ -47,9 +47,6 @@ It’s also a small, friendly example of Markov chains, fixed points and distrib
     streamlit run text_back_app.py
 
 ## Please don’t run your love life on this
-
-It’s a toy model. The 63%, 68% and 91% reply chances come from made-up example numbers in the paper, not from studying real people.
-
 The maths has soft spots too. The delay formula treats their reply time as random but yours as exact. The double-text check assumes a different kind of randomness (log-normal). And “warmth” is something you have to guess.
 
 So have fun with it. If you want to text them now, text them now.
@@ -60,3 +57,4 @@ Research: Ruchi Bhatia (IG [@techbyruchi](https://instagram.com/techbyruchi))
 Project: DeadstarIII
 
 Ideas, fixes and arguments about the maths are all welcome.
+Oh yes it's vibe coded.
