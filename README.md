@@ -47,9 +47,6 @@ It’s also a small, friendly example of Markov chains, fixed points and distrib
     streamlit run text_back_app.py
 
 ## Please don’t run your love life on this
-
-It’s a toy model. The 63%, 68% and 91% reply chances come from made-up example numbers in the paper, not from studying real people.
-
 The maths has soft spots too. The delay formula treats their reply time as random but yours as exact. The double-text check assumes a different kind of randomness (log-normal). And “warmth” is something you have to guess.
 
 So have fun with it. If you want to text them now, text them now.
