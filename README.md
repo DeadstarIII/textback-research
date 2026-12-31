@@ -28,13 +28,13 @@ It’s also a small, friendly example of Markov chains, fixed points and distrib
 
 | File | What it is |
 | --- | --- |
-| `text-back-calculator.html` | The website, with sliders, number boxes, charts and reply-time analysis |
+| `index.html` | The website, with sliders, number boxes, charts and reply-time analysis |
 | `text_back_cli.py` | A terminal version with no extra packages |
 | `text_back_app.py` | A simpler Streamlit app |
 
 ## Running it
 
-**Website:** open `text-back-calculator.html` in your browser. You’ll need to be online, because Tailwind loads from a CDN.
+**Website:** : 
 
 **Terminal** (Python 3.8 or later):
 
