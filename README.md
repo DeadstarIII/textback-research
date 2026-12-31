@@ -2,7 +2,7 @@
 
 You’ve read the message. You’ve typed a reply. Now you’re wondering if sending it right away looks too keen.
 
-I’m DeadstarIII, and I built this to play with that very familiar problem of single kids. It turns the maths from the research paper of Ruchi Bhatia, @techbyruchi, into an interactive website with a python-CLI aswell.
+I’m DeadstarIII, and I built this to play with that very familiar problem of single people. It turns the maths from the research paper of Ruchi Bhatia, @techbyruchi, into an interactive website with a python-CLI aswell.
 
 ## The paper
 
